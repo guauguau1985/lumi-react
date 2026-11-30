@@ -8,7 +8,7 @@ export type Diagnosis = { status: 'correct' | 'invalid' | 'incorrect'; hypothese
 
 function valid(f: Fraction): boolean {
   return Number.isSafeInteger(f.n) && Number.isSafeInteger(f.d) &&
-    Math.abs(f.n) <= 1000000 && f.d > 0 && f.d <= 1000000
+    Math.abs(f.n) <= 10000 && f.d > 0 && f.d <= 10000
 }
 function equal(a: Fraction, b: Fraction): boolean {
   return a.d > 0 && b.d > 0 && a.n * b.d === b.n * a.d
