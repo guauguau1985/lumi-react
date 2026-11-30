@@ -1,18 +1,21 @@
 import { isMastered, type SkillEstimate } from './knowledgeTracing'
 
 /** Grafo piloto de fracciones. Relaciones propuestas, no validadas aún.
- * Los OA corresponden al contexto curricular de quinto del repositorio,
+ * Los OA de quinto siguen el contexto curricular del repositorio; los de sexto son referencias provisionales,
  * no a los identificadores históricos de las rutas de juegos.
  */
 export const FRACTION_SKILLS = {
-  'fraction.parts': { label: 'Reconocer partes iguales de un todo', oa: 'oa7', prerequisites: [] },
-  'fraction.read': { label: 'Interpretar numerador y denominador', oa: 'oa7', prerequisites: ['fraction.parts'] },
-  'fraction.equivalent': { label: 'Reconocer y construir fracciones equivalentes', oa: 'oa7', prerequisites: ['fraction.read'] },
-  'fraction.add.same': { label: 'Sumar fracciones de igual denominador', oa: 'oa9', prerequisites: ['fraction.read'] },
-  'fraction.subtract.same': { label: 'Restar fracciones de igual denominador', oa: 'oa9', prerequisites: ['fraction.read'] },
-  'fraction.common': { label: 'Encontrar un denominador común y convertir fracciones', oa: 'oa9', prerequisites: ['fraction.equivalent'] },
-  'fraction.add.different': { label: 'Sumar fracciones de distinto denominador', oa: 'oa9', prerequisites: ['fraction.common', 'fraction.add.same'] },
-  'fraction.subtract.different': { label: 'Restar fracciones de distinto denominador', oa: 'oa9', prerequisites: ['fraction.common', 'fraction.subtract.same'] },
+  'fraction.parts': { label: 'Reconocer partes iguales de un todo', oa: 'oa7', grade: 5, prerequisites: [] },
+  'fraction.read': { label: 'Interpretar numerador y denominador', oa: 'oa7', grade: 5, prerequisites: ['fraction.parts'] },
+  'fraction.equivalent': { label: 'Reconocer y construir fracciones equivalentes', oa: 'oa7', grade: 5, prerequisites: ['fraction.read'] },
+  'fraction.add.same': { label: 'Sumar fracciones de igual denominador', oa: 'oa9', grade: 5, prerequisites: ['fraction.read'] },
+  'fraction.subtract.same': { label: 'Restar fracciones de igual denominador', oa: 'oa9', grade: 5, prerequisites: ['fraction.read'] },
+  'fraction.common': { label: 'Encontrar un denominador común y convertir fracciones', oa: 'oa9', grade: 5, prerequisites: ['fraction.equivalent'] },
+  'fraction.add.different': { label: 'Sumar fracciones de distinto denominador', oa: 'oa9', grade: 5, prerequisites: ['fraction.common', 'fraction.add.same'] },
+  'fraction.subtract.different': { label: 'Restar fracciones de distinto denominador', oa: 'oa9', grade: 5, prerequisites: ['fraction.common', 'fraction.subtract.same'] },
+  'fraction.mixed.convert': { label: 'Convertir números mixtos y fracciones impropias', oa: 'oa5', grade: 6, prerequisites: ['fraction.read', 'fraction.equivalent'] },
+  'fraction.mixed.add': { label: 'Sumar números mixtos', oa: 'oa6', grade: 6, prerequisites: ['fraction.mixed.convert', 'fraction.add.different'] },
+  'fraction.mixed.subtract': { label: 'Restar números mixtos', oa: 'oa6', grade: 6, prerequisites: ['fraction.mixed.convert', 'fraction.subtract.different'] },
 } as const
 
 export type SkillId = keyof typeof FRACTION_SKILLS
