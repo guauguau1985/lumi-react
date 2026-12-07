@@ -1,3 +1,4 @@
+import { encodeSnapshot, decodeSnapshot } from '../src/adaptiveLearning/engine/adaptiveSnapshot'
 import { initialEstimate, observe, isMastered } from '../src/adaptiveLearning/engine/knowledgeTracing'
 import { prerequisitesOf, FRACTION_SKILLS, type SkillId } from '../src/adaptiveLearning/engine/skillGraph'
 import { diagnoseFraction } from '../src/adaptiveLearning/engine/errorDiagnosis'
@@ -34,4 +35,9 @@ for(const id of Object.keys(FRACTION_SKILLS) as SkillId[]) {
     assert(!item.options.some(x=>/NaN|Infinity/.test(x)),'Alternativas numéricas válidas')
   }
 }
+const snapshot=encodeSnapshot(state)
+assert(JSON.stringify(decodeSnapshot(JSON.parse(JSON.stringify(snapshot))))===JSON.stringify(snapshot.state),'Restaurar dominio y calendario')
+assert(decodeSnapshot({version:2,state})===null,'Rechazar versión desconocida')
+assert(decodeSnapshot({version:1,state:{...state,profile:{[skill]:{mastery:1.5,observations:5}}}})===null,'Rechazar dominio inválido')
+assert(decodeSnapshot({version:1,state:{...state,reviews:{[skill]:{...state.reviews[skill],dueAt:0}}}})===null,'Rechazar fechas inconsistentes')
 console.log('Pruebas básicas del motor adaptativo: OK')
