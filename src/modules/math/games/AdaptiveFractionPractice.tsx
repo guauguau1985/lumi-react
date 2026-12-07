@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import AdaptiveReviewDemo from './AdaptiveReviewDemo'
 import { completeReview, decide, initialAdaptiveState, learningPlan, recordObservation, type Decision } from '@/adaptiveLearning/engine/adaptiveEngine'
 import { isMastered } from '@/adaptiveLearning/engine/knowledgeTracing'
 import { FRACTION_SKILLS, type SkillId } from '@/adaptiveLearning/engine/skillGraph'
@@ -97,5 +98,6 @@ export default function AdaptiveFractionPractice() {
         </div>)}
       <p className="text-xs opacity-75">Versión experimental: el avance de esta sesión no se guarda al salir.</p>
     </div>
+    <AdaptiveReviewDemo />
   </section>
 }
