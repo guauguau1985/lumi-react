@@ -8,6 +8,7 @@ import GameEscaleraNumerica from "@/modules/math/games/GameEscaleraNumerica";
 import GameRayosMagicos from "@/modules/math/games/GameRayosMagicos";
 import GameFraccionesPizza from "@/modules/math/games/GameFraccionesPizza";
 import GameSumaFracciones from "@/modules/math/games/GameSumaFracciones";
+import AdaptiveFractionPractice from "@/modules/math/games/AdaptiveFractionPractice";
 import GameAcuarioDecimal from "@/modules/math/games/GameAcuarioDecimal";
 import GameBarrasDatos from "@/modules/math/games/GameBarrasDatos";
 import GameRelojAventurero from "@/modules/math/games/GameRelojAventurero";
@@ -31,7 +32,8 @@ export default function MathShell() {
       </header>
 
       <Routes>
-        <Route index element={<WorldsMap />} />
+        <Route index element={<><NavLink to="adaptive-fracciones" className="block my-4 rounded-xl border p-4 font-bold bg-[var(--color-card)]">Aventura adaptativa de fracciones · 6° básico</NavLink><WorldsMap /></>} />
+        <Route path="adaptive-fracciones" element={<BackWrap><AdaptiveFractionPractice /></BackWrap>} />
 
         <Route
           path="oa1"
