@@ -47,10 +47,17 @@ export function makePracticeItem(skill: SkillId): PracticeItem {
     hint = 'El numerador indica las partes consideradas; el denominador, las partes iguales del entero.'
   } else if (skill === 'fraction.equivalent' || skill === 'fraction.common') {
     const common = skill === 'fraction.common'
-    prompt = common ? `Convierte ${n}/${d} a una fracción de denominador ${d*k}. ¿Cuál es el numerador?` :
-      `¿Qué numerador falta para que ${n}/${d} = ?/${d*k}?`
-    answer = String(n*k); distractors = [String(n), String(n+k), String(d*k), String(n*k+1)]
-    hint = 'Multiplica el numerador y el denominador por el mismo número.'
+    if (common) {
+      const second = d === 12 ? 11 : d+1
+      const commonDen = d*second/gcd(d,second)
+      prompt = `¿Cuál es el menor denominador común para 1/${d} y 1/${second}?`
+      answer = String(commonDen); distractors = [String(d),String(second),String(d+second),String(commonDen+1)]
+      hint = 'Busca el menor número que sea múltiplo de ambos denominadores.'
+    } else {
+      prompt = `¿Qué numerador falta para que ${n}/${d} = ?/${d*k}?`
+      answer = String(n*k); distractors = [String(n), String(n+k), String(d*k), String(n*k+1)]
+      hint = 'Multiplica el numerador y el denominador por el mismo número.'
+    }
   } else if (skill === 'fraction.mixed.convert') {
     const reverse = Math.random() < .5
     prompt = reverse ? `Expresa ${w*d+n}/${d} como número mixto simplificado.` :
@@ -73,7 +80,7 @@ export function makePracticeItem(skill: SkillId): PracticeItem {
     prompt = `${isMixed ? mixed(a.n,a.d) : `${a.n}/${a.d}`} ${op} ${isMixed ? mixed(b.n,b.d) : `${b.n}/${b.d}`} = ?`
     answer = format(num,denom)
     distractors = [format(a.n+sign*b.n, a.d+b.d), format(a.n+sign*b.n,denom), format(num+1,denom), format(num+denom,denom)]
-    hint = 'Busca un denominador común y convierte las fracciones antes de operar.'
+    hint = a.d === b.d ? 'Opera los numeradores y conserva el denominador.' : 'Busca un denominador común y convierte las fracciones antes de operar.'
   }
   return { key: skill + ':' + prompt, skill, prompt, answer,
     options: choices(answer,distractors,i => answer.includes('/') || skill.includes('mixed') ? fraction(100+i,1) : String(100+i)),
