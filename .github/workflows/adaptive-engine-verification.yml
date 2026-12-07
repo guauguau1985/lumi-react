@@ -1,0 +1,23 @@
+name: Adaptive engine verification
+on:
+  push:
+    branches: [feature/adaptive-engine]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Test adaptive engine
+        run: |
+          npx tsc --strict --target ES2022 --module commonjs --skipLibCheck --outDir "$RUNNER_TEMP/lumi-tests" tests/adaptive-engine.smoke.ts
+          node "$RUNNER_TEMP/lumi-tests/tests/adaptive-engine.smoke.js"
+      - name: Build application
+        run: npm run build
